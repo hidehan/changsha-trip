@@ -470,6 +470,38 @@
   details.fold[open] summary::after { content: "▴"; }
   details.fold .fold-body { margin-top: 9px; font-size: 13px; color: var(--ink-soft); line-height: 1.65; }
 
+  /* Notes / Memo */
+  .note-textarea {
+    width: 100%; min-height: 88px; resize: vertical;
+    padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; font-size: 14px; color: var(--ink); line-height: 1.55;
+    outline: none; font-family: inherit;
+  }
+  .note-textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,62,43,0.1); }
+  .note-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .note-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 9px;
+    box-shadow: var(--shadow-sm);
+  }
+  .note-card.done { opacity: 0.62; background: var(--card-soft); }
+  .note-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .note-body {
+    font-size: 14px; color: var(--ink); line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .note-card.done .note-body { text-decoration: line-through; color: var(--ink-muted); }
+  .note-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line);
+  }
+
   /* Footer */
   .footer {
     max-width: 960px; margin: 18px auto 0; padding: 0 14px 20px;
@@ -562,6 +594,7 @@
     <button class="tab-btn" data-tab="nye" type="button">🎆 跨年</button>
     <button class="tab-btn" data-tab="checklist" type="button">⏰ 抢票与防坑</button>
     <button class="tab-btn" data-tab="packing" type="button">🎒 打包清单</button>
+    <button class="tab-btn" data-tab="notes" type="button">📝 留言</button>
   </div>
 </nav>
 
@@ -754,6 +787,23 @@
       <p class="card-sub">湿冷 4–6°C 体感近 0°C，加上 1/1 全天降雨，防寒、防滑、充电宝缺一不可</p>
       <div id="packingList"></div>
     </div>
+  </section>
+
+  <!-- TAB 8: NOTES -->
+  <section class="panel" id="panel-notes">
+    <div class="card">
+      <h2 class="card-title">📝 行程灵感留言板 <span class="badge red" id="notesCountBadge">0 条</span></h2>
+      <p class="card-sub">随时把随机想到的行程点子、想吃的店或临时安排写下来，自动保存在本地浏览器</p>
+      <div class="pill-row wrap" id="noteTagSelect" style="padding-bottom:8px;"></div>
+      <textarea class="note-textarea" id="noteInput" placeholder="写下临时想到的规划或灵感（例如：Day 3 下午想去哪家咖啡馆、想多带某样东西…）"></textarea>
+      <div class="note-bar">
+        <button type="button" class="act-btn" id="copyNotesBtn">📋 一键复制全部留言</button>
+        <button type="button" class="act-btn primary" id="addNoteBtn">+ 添加留言</button>
+      </div>
+    </div>
+
+    <div class="pill-row" id="noteFilterRow"></div>
+    <div id="notesList"></div>
   </section>
 
 </main>
@@ -1196,7 +1246,10 @@
     nyeFilter: "all",
     checks: {},
     foodWant: {},
-    foodDone: {}
+    foodDone: {},
+    noteTag: "随机灵感",
+    noteFilter: "全部",
+    notes: []
   };
 
   let state = loadState();
@@ -1208,6 +1261,7 @@
       if (!Array.isArray(merged.selectedNyes)) {
         merged.selectedNyes = merged.selectedNye ? [merged.selectedNye] : ["n1"];
       }
+      if (!Array.isArray(merged.notes)) merged.notes = [];
       return merged;
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1799,6 +1853,98 @@
     }));
   }
 
+  /* ==================== TAB 8: NOTES ==================== */
+  const NOTE_TAGS = ["随机灵感", "想去", "想吃", "待确认", "Day 1", "Day 2", "Day 3", "Day 4", "Day 5"];
+
+  function formatNow() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function addNote() {
+    const input = document.getElementById("noteInput");
+    const text = (input.value || "").trim();
+    if (!text) { input.focus(); return; }
+    state.notes.unshift({
+      id: "nt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      tag: state.noteTag || "随机灵感",
+      text: text,
+      time: formatNow(),
+      done: false
+    });
+    input.value = "";
+    saveState();
+    renderNotes();
+  }
+
+  function renderNotes() {
+    const selBox = document.getElementById("noteTagSelect");
+    if (!selBox) return;
+    selBox.innerHTML = NOTE_TAGS.map(t =>
+      `<button type="button" class="pill red ${state.noteTag === t ? "active" : ""}" data-ntag="${esc(t)}">${esc(t)}</button>`
+    ).join("");
+    selBox.querySelectorAll("[data-ntag]").forEach(b => b.addEventListener("click", () => {
+      state.noteTag = b.dataset.ntag;
+      saveState(); renderNotes();
+    }));
+
+    const filterTags = ["全部", ...NOTE_TAGS];
+    const fBox = document.getElementById("noteFilterRow");
+    fBox.innerHTML = filterTags.map(t =>
+      `<button type="button" class="pill ${state.noteFilter === t ? "active" : ""}" data-nfil="${esc(t)}">${esc(t)}</button>`
+    ).join("");
+    fBox.querySelectorAll("[data-nfil]").forEach(b => b.addEventListener("click", () => {
+      state.noteFilter = b.dataset.nfil;
+      saveState(); renderNotes();
+    }));
+
+    const badge = document.getElementById("notesCountBadge");
+    if (badge) badge.textContent = `${state.notes.length} 条`;
+
+    const list = state.notes.filter(n => state.noteFilter === "全部" || n.tag === state.noteFilter);
+    const listBox = document.getElementById("notesList");
+    if (!list.length) {
+      listBox.innerHTML = `<div class="empty-state">${state.notes.length ? "当前标签下还没有留言，切换「全部」查看或写一条新的吧～" : "还没有留言哦，想到什么行程点子随时在上面写下来～"}</div>`;
+      return;
+    }
+    listBox.innerHTML = list.map(n => `
+      <article class="note-card ${n.done ? "done" : ""}">
+        <div class="note-head">
+          <span class="badge red">${esc(n.tag)}</span>
+          <span class="muted">${esc(n.time)}</span>
+        </div>
+        <div class="note-body">${esc(n.text)}</div>
+        <div class="note-foot">
+          <button type="button" class="act-btn done ${n.done ? "on" : ""}" data-ndone="${esc(n.id)}">${n.done ? "✓ 已落实" : "○ 标记已落实"}</button>
+          <button type="button" class="act-btn" data-ndel="${esc(n.id)}">删除</button>
+        </div>
+      </article>`).join("");
+
+    listBox.querySelectorAll("[data-ndone]").forEach(b => b.addEventListener("click", () => {
+      const item = state.notes.find(x => x.id === b.dataset.ndone);
+      if (item) { item.done = !item.done; saveState(); renderNotes(); }
+    }));
+    listBox.querySelectorAll("[data-ndel]").forEach(b => b.addEventListener("click", () => {
+      state.notes = state.notes.filter(x => x.id !== b.dataset.ndel);
+      saveState(); renderNotes();
+    }));
+  }
+
+  document.getElementById("addNoteBtn").addEventListener("click", addNote);
+  document.getElementById("noteInput").addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addNote();
+  });
+  document.getElementById("copyNotesBtn").addEventListener("click", () => {
+    if (!state.notes.length) { alert("目前还没有留言可以复制哦～"); return; }
+    const txt = state.notes.map((n, i) => `${i + 1}. [${n.tag}]${n.done ? "(已落实) " : " "}${n.text} (${n.time})`).join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => alert("已复制全部留言，可直接粘贴发给对方～")).catch(() => prompt("请长按复制下方留言：", txt));
+    } else {
+      prompt("请复制下方留言：", txt);
+    }
+  });
+
   /* ==================== RESET & FAB ==================== */
   document.getElementById("resetStateBtn").addEventListener("click", () => {
     if (!confirm("确定清空本地保存的所有勾选、想吃清单和模式偏好吗？")) return;
@@ -1824,6 +1970,7 @@
     renderMetro();
     renderNye();
     renderChecklist();
+    renderNotes();
     updateProgress();
   }
   initAll();
