@@ -64,11 +64,62 @@
   .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
   .hero-sub { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
-  .pill-privacy {
-    font-size: 11px; padding: 3px 9px; border-radius: 999px;
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+  .fh-toggle {
+    font-size: 12.5px; font-weight: 700;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(255,253,249,0.96); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.65);
     white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(42,34,30,0.12);
+    transition: all 0.15s;
   }
+  .fh-toggle:hover { background: #fff; transform: translateY(-1px); }
+  .fh-card {
+    display: none;
+    margin-top: 12px;
+    background: #FFFDF9;
+    color: var(--ink);
+    border: 1px solid rgba(232,221,208,0.95);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 20px rgba(42,34,30,0.12);
+  }
+  .fh-card.open { display: block; }
+  .fh-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .fh-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .fh-col:first-child { padding-right: 18px; border-right: 1px solid var(--line); }
+    .fh-col:last-child { padding-left: 18px; }
+  }
+  .fh-head {
+    font-size: 13.5px; font-weight: 800;
+    margin: 0 0 9px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .fh-head.flight { color: var(--red); }
+  .fh-head.hotel { color: #C28215; }
+  .fh-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; line-height: 1.55;
+    margin-bottom: 7px; color: var(--ink);
+  }
+  .fh-row:last-child { margin-bottom: 0; }
+  .fh-tag {
+    display: inline-block; flex: 0 0 auto;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px;
+    margin-top: 1px; white-space: nowrap;
+  }
+  .fh-tag.gray { background: #EFECE7; color: #5C534B; }
+  .fh-tag.gold { background: #FBF1DA; color: #9A6B16; }
+  .fh-tag.red { background: #FDEAE6; color: #C83E2B; }
 
   .weather-strip {
     display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 2px;
@@ -93,27 +144,7 @@
   .w-chip .d { font-weight: 700; font-size: 12px; display: block; }
   .w-chip .t { opacity: 0.94; font-size: 11px; }
 
-  .summary-toggle {
-    margin-top: 10px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 12px;
-    padding: 8px 12px;
-    color: #fff;
-    font-size: 12.5px;
-    display: flex; justify-content: space-between; align-items: center;
-    cursor: pointer; width: 100%; text-align: left;
-  }
-  .summary-drawer {
-    display: none;
-    margin-top: 8px;
-    background: rgba(35, 22, 16, 0.28);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    line-height: 1.65;
-  }
-  .summary-drawer.open { display: block; }
+
   .progress-wrap {
     margin-top: 10px;
     display: flex; align-items: center; gap: 10px; font-size: 12px;
@@ -473,10 +504,37 @@
   <div class="hero-inner">
     <div class="hero-top">
       <div>
-        <h1>长沙跨年 5天4晚 · 松弛逛吃路书</h1>
-        <p class="hero-sub">12/29 – 1/2 · 2人自由行 · 吃得开心不赶路 · 零隐私公开分享版</p>
+        <h1>长沙跨年 5 天 4 晚 · 松弛逛吃路书</h1>
+        <p class="hero-sub">2026.12.29 — 2027.01.02 · 美食吃得开心 / 不赶行程</p>
       </div>
-      <span class="pill-privacy">离线可用 · 本地保存</span>
+      <button class="fh-toggle" id="summaryToggle" type="button">航班·酒店 <span id="summaryArrow">▴</span></button>
+    </div>
+
+    <div class="fh-card open" id="summaryDrawer">
+      <div class="fh-grid">
+        <div class="fh-col">
+          <div class="fh-head flight">✈️ 往返航班（手提 8KG + 托运 20KG）</div>
+          <div class="fh-row">
+            <span class="fh-tag gray">去程</span>
+            <div><strong>12/29 周二 20:00–21:50</strong> 南京禄口T2 → 长沙黄花T2（东航 MU2711）</div>
+          </div>
+          <div class="fh-row">
+            <span class="fh-tag gold">离长</span>
+            <div><strong>01/02 周六 18:55–21:00</strong> 长沙黄花T2 → 上海浦东T1（上航 FM9394）</div>
+          </div>
+        </div>
+        <div class="fh-col">
+          <div class="fh-head hotel">🏨 住宿信息</div>
+          <div class="fh-row">
+            <span class="fh-tag gray">12/29 (1晚)</span>
+            <div><strong>五一商圈 · 长沙国金中心附近</strong>（12:00前退房，无餐食）</div>
+          </div>
+          <div class="fh-row">
+            <span class="fh-tag red">12/30–01/02 (3晚)</span>
+            <div><strong>古开福寺附近</strong>（芙蓉中路片区，紧邻1号线开福寺站）</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="weather-strip" aria-label="五日天气参考">
@@ -485,17 +543,6 @@
       <div class="w-chip"><span class="d">12/31 周四</span><span class="t">☁️ 阴 11°/6°</span></div>
       <div class="w-chip rain"><span class="d">1/1 元旦🌧</span><span class="t">全天雨 13°/5°</span></div>
       <div class="w-chip"><span class="d">1/2 周六</span><span class="t">☁️ 阴 11°/8°</span></div>
-    </div>
-
-    <button class="summary-toggle" id="summaryToggle" type="button">
-      <span>📍 行程底盘与住宿片区（点击展开/收起 · 已脱敏）</span>
-      <span id="summaryArrow">▾</span>
-    </button>
-    <div class="summary-drawer" id="summaryDrawer">
-      <div><strong>出行窗口：</strong>12/29 晚间抵达黄花机场 T2 → 1/2 傍晚返程离开 T2（有效游玩 3 整天 + 1 半天，避开所有博物馆周一闭馆日）。</div>
-      <div><strong>第 1 晚住宿片区（12/29–12/30）：</strong>五一商圈 / 黄兴南路片区（下楼即核心商圈，适合晚间落地直接休息）。</div>
-      <div><strong>后 3 晚住宿片区（12/30–1/2）：</strong>古开福寺 / 芙蓉中路片区（紧邻地铁 1 号线开福寺站，去五一、北辰音乐厅、省博和 6 号线机场都顺路）。</div>
-      <div><strong>排期逻辑：</strong>无雨工作日（12/30–31）走河西户外与老城跨年；元旦全天有雨（1/1）转全室内人文与干饭；出发日（1/2）步行祈福后 16:00 左右出发去机场。<em>（天气与营业时间出行前建议再复核）</em></div>
     </div>
 
     <div class="progress-wrap">
@@ -708,7 +755,7 @@
 </main>
 
 <footer class="footer">
-  <span>纯静态单文件 · 已移除全部个人隐私 · 勾选与收藏仅保存在你的浏览器本地</span>
+  <span>长沙跨年 5天4晚 · 松弛逛吃路书 · 勾选与收藏自动保存在本地浏览器</span>
   <button class="reset-btn" id="resetStateBtn" type="button">重置本地打卡进度</button>
 </footer>
 
@@ -1122,7 +1169,7 @@
   ];
 
   /* ==================== STATE ==================== */
-  const STORAGE_KEY = "cs_guide_v3_public";
+  const STORAGE_KEY = "cs_guide_v4";
   const DEFAULT_STATE = {
     tab: "itinerary",
     dayView: "overview",
