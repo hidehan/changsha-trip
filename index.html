@@ -316,7 +316,7 @@
     box-shadow: var(--shadow-sm);
   }
 
-  /* Transport comparator inside Day 0 */
+  /* Transport comparator inside Day 1 */
   .tp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
   @media (min-width: 680px) { .tp-grid { grid-template-columns: repeat(4, 1fr); } }
   .tp-opt {
@@ -560,7 +560,8 @@
     <button class="tab-btn" data-tab="spots" type="button">📸 游玩景点</button>
     <button class="tab-btn" data-tab="traffic" type="button">🚇 交通</button>
     <button class="tab-btn" data-tab="nye" type="button">🎆 跨年</button>
-    <button class="tab-btn" data-tab="checklist" type="button">⏰ 抢票与清单</button>
+    <button class="tab-btn" data-tab="checklist" type="button">⏰ 抢票与防坑</button>
+    <button class="tab-btn" data-tab="packing" type="button">🎒 打包清单</button>
   </div>
 </nav>
 
@@ -570,11 +571,11 @@
   <section class="panel active" id="panel-itinerary">
     <div class="pill-row" id="dayFilterRow">
       <button class="pill red active" data-day="overview" type="button">5天总览</button>
-      <button class="pill red" data-day="d0" type="button">Day 0 · 12/29</button>
-      <button class="pill red" data-day="d1" type="button">Day 1 · 12/30</button>
-      <button class="pill red" data-day="d2" type="button">Day 2 · 12/31</button>
-      <button class="pill red" data-day="d3" type="button">Day 3 · 1/1雨</button>
-      <button class="pill red" data-day="d4" type="button">Day 4 · 1/2</button>
+      <button class="pill red" data-day="d0" type="button">Day 1 · 12/29</button>
+      <button class="pill red" data-day="d1" type="button">Day 2 · 12/30</button>
+      <button class="pill red" data-day="d2" type="button">Day 3 · 12/31</button>
+      <button class="pill red" data-day="d3" type="button">Day 4 · 1/1雨</button>
+      <button class="pill red" data-day="d4" type="button">Day 5 · 1/2</button>
     </div>
     <div id="itineraryContent"></div>
   </section>
@@ -734,12 +735,6 @@
     </div>
 
     <div class="card">
-      <h2 class="card-title">🎒 5 大类保姆级打包清单 <span class="badge green" id="packBadge">0 / 0</span></h2>
-      <p class="card-sub">湿冷 4–6°C 体感近 0°C，加上 1/1 全天降雨，防寒、防滑、充电宝缺一不可</p>
-      <div id="packingList"></div>
-    </div>
-
-    <div class="card">
       <h2 class="card-title">🛡️ 当地必看 6 条防坑速查</h2>
       <div class="card-grid">
         <div class="item-tip"><strong>1. 充电宝务必自带</strong><br>长沙地铁站里的共享充电宝与外面不通用，只能在地铁站归还；街边也比商场贵。</div>
@@ -749,6 +744,15 @@
         <div class="item-tip"><strong>5. 提前领「长沙地铁」乘车码</strong><br>支付宝领取直接扫码坐地铁与磁浮，异地交通联合卡在磁浮上无法直接刷卡。</div>
         <div class="item-tip"><strong>6. 出行前 2 天再复核一次</strong><br>长沙冬日阴晴不定，出发前复核最新天气预报、博物馆预约口径与跨年演出开场时间。</div>
       </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: PACKING -->
+  <section class="panel" id="panel-packing">
+    <div class="card">
+      <h2 class="card-title">🎒 5 大类保姆级打包清单 <span class="badge green" id="packBadge">0 / 0</span></h2>
+      <p class="card-sub">湿冷 4–6°C 体感近 0°C，加上 1/1 全天降雨，防寒、防滑、充电宝缺一不可</p>
+      <div id="packingList"></div>
     </div>
   </section>
 
@@ -799,16 +803,16 @@
   ];
 
   const DAYS_OVERVIEW = [
-    { d: "Day 0 · 12/29 周二", w: "阴 11°/4°", theme: "晚间落地 · 休整", core: "抵达黄花 T2 → 打车进五一商圈入住", food: "黄兴南路夜宵 + 茶颜悦色", stay: "五一商圈/黄兴南路片区", rain: false },
-    { d: "Day 1 · 12/30 周三", w: "阴 12°/5°（无雨）", theme: "河西懒人户外日", core: "换住开福寺片区 → 岳麓山(索道/书院) → 橘子洲日落 → 杜甫江阁夜景", food: "老头子糖油粑粑 / 胖伢子口味菜 → 天宝兄弟或笨罗卜", stay: "古开福寺/芙蓉中路片区", rain: false },
-    { d: "Day 2 · 12/31 周四", w: "阴 11°/6°（无雨）", theme: "老城扫街 + 跨年夜", core: "潮宗街/苏家巷 → 丰盈西里/IFS/太平街慢逛 → 午休换厚衣 → 跨年主方案", food: "公交新村粉店 / 志明家常菜 / 沿街小吃 → 跨年夜宵", stay: "古开福寺/芙蓉中路片区", rain: false },
-    { d: "Day 3 · 1/1 周五 元旦", w: "全天雨 13°/5°", theme: "雨天室内人文日", core: "睡到自然醒 → 湖南博物院（马王堆）→ 文和友拍照/美术馆（二选一）", food: "单磨手工粉(省博店) → 板凳宽宽或湘春酒家/四方坪夜市", stay: "古开福寺/芙蓉中路片区", rain: true },
-    { d: "Day 4 · 1/2 周六", w: "白天阴 11°/8°", theme: "古刹祈福 + 返程", core: "步行古开福寺(可选东风路文创园) → 伴手礼 → 16:00 坐 6 号线去机场", food: "开福寺斋堂素面 / 李易面馆(仅午市)或鲁哥饭店", stay: "傍晚返程离开", rain: false }
+    { d: "Day 1 · 12/29 周二", w: "阴 11°/4°", theme: "晚间落地 · 休整", core: "抵达黄花 T2 → 打车进五一商圈入住", food: "黄兴南路夜宵 + 茶颜悦色", stay: "五一商圈/黄兴南路片区", rain: false },
+    { d: "Day 2 · 12/30 周三", w: "阴 12°/5°（无雨）", theme: "河西懒人户外日", core: "换住开福寺片区 → 岳麓山(索道/书院) → 橘子洲日落 → 杜甫江阁夜景", food: "老头子糖油粑粑 / 胖伢子口味菜 → 天宝兄弟或笨罗卜", stay: "古开福寺/芙蓉中路片区", rain: false },
+    { d: "Day 3 · 12/31 周四", w: "阴 11°/6°（无雨）", theme: "老城扫街 + 跨年夜", core: "潮宗街/苏家巷 → 丰盈西里/IFS/太平街慢逛 → 午休换厚衣 → 跨年主方案", food: "公交新村粉店 / 志明家常菜 / 沿街小吃 → 跨年夜宵", stay: "古开福寺/芙蓉中路片区", rain: false },
+    { d: "Day 4 · 1/1 周五 元旦", w: "全天雨 13°/5°", theme: "雨天室内人文日", core: "睡到自然醒 → 湖南博物院（马王堆）→ 文和友拍照/美术馆（二选一）", food: "单磨手工粉(省博店) → 板凳宽宽或湘春酒家/四方坪夜市", stay: "古开福寺/芙蓉中路片区", rain: true },
+    { d: "Day 5 · 1/2 周六", w: "白天阴 11°/8°", theme: "古刹祈福 + 返程", core: "步行古开福寺(可选东风路文创园) → 伴手礼 → 16:00 坐 6 号线去机场", food: "开福寺斋堂素面 / 李易面馆(仅午市)或鲁哥饭店", stay: "傍晚返程离开", rain: false }
   ];
 
   const DAYS_DATA = {
     d0: {
-      title: "Day 0｜12月29日（周二）· 晚间抵达休整",
+      title: "Day 1｜12月29日（周二）· 晚间抵达休整",
       badge: "阴 11°/4° · 住宿：五一商圈/黄兴南路片区",
       summary: "落地较晚，核心目标只有两个：顺畅进城 + 舒服休息。",
       items: [
@@ -818,7 +822,7 @@
       ]
     },
     d1: {
-      title: "Day 1｜12月30日（周三）· 河西户外经典日",
+      title: "Day 2｜12月30日（周三）· 河西户外经典日",
       badge: "阴 12°/5°（无雨工作日）· 住宿：古开福寺片区",
       summary: "趁无雨工作日人相对少，用索道 + 小火车拿下河西两大顶流，不废腿、节奏舒服。",
       items: [
@@ -830,7 +834,7 @@
       ]
     },
     d2: {
-      title: "Day 2｜12月31日（周四）· 老城扫街 + 跨年狂欢",
+      title: "Day 3｜12月31日（周四）· 老城扫街 + 跨年狂欢",
       badge: "阴 11°/6°（无雨利好）· 住宿：古开福寺片区",
       summary: "睡到自然醒，慢慢扫老街吃小吃，下午回住宿片区睡一觉换厚衣，满电迎接 2027！",
       items: [
@@ -842,7 +846,7 @@
       ]
     },
     d3: {
-      title: "Day 3｜1月1日（周五 元旦）· 雨天室内人文干饭日",
+      title: "Day 4｜1月1日（周五 元旦）· 雨天室内人文干饭日",
       badge: "🌧 全天雨 13°/5° · 住宿：古开福寺片区",
       summary: "全天降雨正好顺理成章睡懒觉、泡博物馆、逛室内、吃顿热乎大餐，全程不淋雨不吹风。",
       items: [
@@ -853,7 +857,7 @@
       ]
     },
     d4: {
-      title: "Day 4｜1月2日（周六）· 古刹祈福 + 伴手礼 + 返程",
+      title: "Day 5｜1月2日（周六）· 古刹祈福 + 伴手礼 + 返程",
       badge: "白天阴 11°/8°（夜转小雨）· 傍晚离开 T2",
       summary: "离城前不安排远距离景点，慢逛酒店旁的千年古刹、买齐伴手礼，16:00 坐 6 号线稳稳去机场。",
       items: [
@@ -882,13 +886,14 @@
     { id: "f12", name: "鲁哥饭店（北正街店）", cat: "湘菜正餐", area: "城北/开福/潮宗街/四方坪", addr: "北正街（近古开福寺片区）", price: "人均 50–70 元", sig: "传统长沙家常湘菜、下饭硬菜", tip: "本地无广口碑榜强烈推荐，离后 3 晚住宿片区非常近。" },
     { id: "f13", name: "四方坪三十栋饭店", cat: "湘菜正餐", area: "城北/开福/潮宗街/四方坪", addr: "四方坪片区", price: "人均 50–75 元", sig: "地道家常下饭湘菜", tip: "本地高频推荐馆子，位于开福区北边，回酒店非常顺路。" },
     { id: "f14", name: "聚鑫朋酸菜肥肠（四方坪总店）", cat: "湘菜正餐", area: "城北/开福/潮宗街/四方坪", addr: "四方坪片区", price: "人均 50–75 元", sig: "酸菜肥肠（锅气足、下饭）", tip: "本地无广口碑榜前排，适合和四方坪夜市顺路安排。" },
-    { id: "f15", name: "胖伢子口味菜（大学城店）", cat: "湘菜正餐", area: "河西/大学城", addr: "河西大学城片区", price: "人均 45–65 元", sig: "大学城地道口味湘菜", tip: "完美衔接 Day 1 下岳麓山逛湖大那天的正餐。" },
+    { id: "f15", name: "胖伢子口味菜（大学城店）", cat: "湘菜正餐", area: "河西/大学城", addr: "河西大学城片区", price: "人均 45–65 元", sig: "大学城地道口味湘菜", tip: "完美衔接 Day 2 下岳麓山逛湖大那天的正餐。" },
     { id: "f16", name: "冇味湘潭菜", cat: "湘菜正餐", area: "河西/大学城", addr: "湘江新区片区", price: "人均 55–75 元", sig: "辣白菜牛肉（酸辣下饭）、紫苏牛蛙、黄焖翘嘴", tip: "品控和服务在线，有食客反馈排骨偏干可按需避开。" },
     { id: "f17", name: "大碗先生 / 麓湘小镇", cat: "湘菜正餐", area: "其他/多店", addr: "TX 长沙及各大商场", price: "人均 35–55 元", sig: "辣椒炒肉、小炒黄牛肉、家常湘菜", tip: "本地人日常也常去的商场平价湘菜，不想排队时的稳妥保底。" },
     { id: "f18", name: "火宫殿（坡子街）", cat: "湘菜正餐", area: "五一/黄兴/太平街", addr: "坡子街老字号地标", price: "人均 50–80 元", sig: "浏览传统庙会氛围、浏阳豆豉卤臭豆腐、糖油粑粑等小吃集合", tip: "文化地标体验大于极致美味，适合顺路打卡感受老长沙市井气。" },
     { id: "f19", name: "光脑壳家常菜馆（人民西路店）", cat: "湘菜正餐", area: "五一/黄兴/太平街", addr: "人民西路", price: "人均 50–80 元", sig: "酸萝卜牛百叶、豆豉肘子蹄、小炒黄牛肉", tip: "⚠️ 口碑两极分化：虽有熟客推荐，但评论区有高赞吐槽，可按喜好谨慎优先。" },
     { id: "f20", name: "本地苍蝇馆子私藏备选", cat: "湘菜正餐", area: "其他/多店", addr: "水库十五栋·左家塘 / 高记食堂 / 牛角塘私房菜 / 豹子岭 / 田桂香", price: "人均 50–80 元", sig: "腐乳蒸肉与醋炒蛋(水库十五栋)、醉鸡孜然香干(高记)、花花炒田鸡(牛角塘)、厚切去骨鳝鱼(豹子岭)、虎皮大凤爪拌面(田桂香)", tip: "避开游客大队的本地老口子私藏备选，想钻居民楼找锅气时打开导航挑最近的。" },
     { id: "f21", name: "本地老字号与大排档备选", cat: "湘菜正餐", area: "其他/多店", addr: "三十六栋湖南小炒(坡子街) / 玉楼东(火车站) / 冰火楼(梦泽园) / 北二楼(解放西) / 超级宏辣椒 / 笨笨何厨 / 堂客上菜", price: "人均 40–100 元", sig: "传统湘菜与特色小炒", tip: "多来自本地人无广合集，遇想去的店排长队时灵活替换。" },
+    { id: "f63", name: "一条巷家菜馆", cat: "湘菜正餐", area: "其他/多店", addr: "长沙市区门店（出行前导航确认）", price: "人均 55–80 元", sig: "地道湘式现炒无预制菜、炖猪脚鸡爪（软烂糯叽叽）", tip: "夜宵烧烤吃腻了换口味的首选，很适合晚间小聚喝酒（夜宵锐评：顶级）。" },
 
     // 小龙虾
     { id: "f22", name: "天宝兄弟", cat: "小龙虾", area: "南门口/东瓜山", addr: "湘江中路 / 汇景城店", price: "一份虾约 200+ 元", sig: "绝味罗氏虾（大个去虾线、辣中带甜）、汤汁拌清水面、口味虾/蒜蓉虾", tip: "公认品质最稳，但价格偏高、节假日排队猛，务必提前手机取号。" },
@@ -897,10 +902,10 @@
 
     // 粉面早餐
     { id: "f25", name: "公交新村粉店", cat: "粉面早餐", area: "其他/多店", addr: "雨花区曙光中路477号 / 劳动中路", price: "招牌粉约 20 元", sig: "牛肉雪里蕻粉（24h熬制牛骨汤、扁粉滑溜）、加煎蛋泡汤", tip: "始于 1990 年本地人气粉店，码子足但偏重油盐；出发前导航核实目标分店位置。" },
-    { id: "f26", name: "李易面馆", cat: "粉面早餐", area: "其他/多店", addr: "树木岭 / 圭塘片区", price: "人均 10–20 元", sig: "碱水面干拌、香辣牛肉(约14元)、麻辣鸭子码子、青椒肉丝(约9元)", tip: "⚠️ 只营业到中午！面条筋道、口味偏辣过瘾，想吃务必在 Day 4 午间前冲。" },
-    { id: "f27", name: "单磨现磨手工粉（省博店）", cat: "粉面早餐", area: "城北/开福/潮宗街/四方坪", addr: "湖南博物院附近", price: "人均 15–25 元", sig: "现磨手工米粉", tip: "本地无广合集推荐，完美匹配 Day 3 元旦雨天去省博前的暖胃早午餐。" },
+    { id: "f26", name: "李易面馆", cat: "粉面早餐", area: "其他/多店", addr: "树木岭 / 圭塘片区", price: "人均 10–20 元", sig: "碱水面干拌、香辣牛肉(约14元)、麻辣鸭子码子、青椒肉丝(约9元)", tip: "⚠️ 只营业到中午！面条筋道、口味偏辣过瘾，想吃务必在 Day 5 午间前冲。" },
+    { id: "f27", name: "单磨现磨手工粉（省博店）", cat: "粉面早餐", area: "城北/开福/潮宗街/四方坪", addr: "湖南博物院附近", price: "人均 15–25 元", sig: "现磨手工米粉", tip: "本地无广合集推荐，完美匹配 Day 4 元旦雨天去省博前的暖胃早午餐。" },
     { id: "f28", name: "雪梅炒码专门店（培元桥店）", cat: "粉面早餐", area: "城北/开福/潮宗街/四方坪", addr: "培元桥地铁站附近", price: "人均 18–28 元", sig: "现炒热乎码子米粉", tip: "离古开福寺住宿片区很近，逛荷花池/潮宗街顺路吃。" },
-    { id: "f29", name: "古开福寺斋堂素面", cat: "粉面早餐", area: "城北/开福/潮宗街/四方坪", addr: "古开福寺内", price: "亲民价", sig: "清淡热素面", tip: "连吃几天湘菜后 Day 4 上午祈福顺便来一碗养胃超舒服。" },
+    { id: "f29", name: "古开福寺斋堂素面", cat: "粉面早餐", area: "城北/开福/潮宗街/四方坪", addr: "古开福寺内", price: "亲民价", sig: "清淡热素面", tip: "连吃几天湘菜后 Day 5 上午祈福顺便来一碗养胃超舒服。" },
     { id: "f30", name: "肆姐面粉店 / 甘长顺（坡子街）", cat: "粉面早餐", area: "五一/黄兴/太平街", addr: "坡子街一带", price: "人均 15–25 元", sig: "老长沙经典肉丝粉/炒码粉", tip: "逛太平老街/坡子街的早午顺路选择。" },
     { id: "f31", name: "夏记粉店（黄兴路）", cat: "粉面早餐", area: "五一/黄兴/太平街", addr: "黄兴路步行街", price: "人均 15–25 元", sig: "老字号长沙米粉", tip: "第 1 晚住黄兴南路或逛步行街顺路打卡。" },
     { id: "f32", name: "杨裕兴 / 特色米粉街（韭菜园）", cat: "粉面早餐", area: "其他/多店", addr: "多门店 / 2号线韭菜园附近", price: "人均 15–25 元", sig: "扁粉配现炒辣椒炒肉或牛杂码子，加酸豆角", tip: "老字号嗦粉体验，米粉街一条街集中多家湖南各地米粉。" },
@@ -908,15 +913,15 @@
 
     // 街头小吃
     { id: "f34", name: "金记糖油坨坨", cat: "街头小吃", area: "南门口/东瓜山", addr: "南门口1662购物中心1A03号 / 学院街店", price: "约 5–6 元/串", sig: "始于 1986 年纯手工糖油坨坨，外脆里糯裹红糖浆不粘牙", tip: "评论区高口碑！强烈建议选【软的】，趁刚出锅热乎吃，像小时候的糯米糍。" },
-    { id: "f35", name: "老头子糖油粑粑", cat: "街头小吃", area: "河西/大学城", addr: "麓山南路附近（近岳麓山南门）", price: "约 5–10 元", sig: "焦糖脆壳、软糯糖油粑粑", tip: "多位游客评为最好吃一家，Day 1 下岳麓山顺路趁热吃。" },
+    { id: "f35", name: "老头子糖油粑粑 / 夜市糖油粑粑", cat: "街头小吃", area: "河西/大学城", addr: "麓山南路附近（近岳麓山南门）及各大夜市小摊", price: "约 5–10 元", sig: "外皮焦脆内里糯叽叽，裹满浓稠糖油，趁热吃甜而不腻", tip: "夜市必打卡治愈小吃，老头子口碑最佳，Day 2 下岳麓山顺路趁热吃（夜宵锐评：人上人）。" },
     { id: "f36", name: "正哥牛肉串", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "天心区金线街43号（太平街）", price: "人均 20–35 元", sig: "炭火现烤大串牛肉、孜然香辣多汁", tip: "2020/2021 必吃榜老店，逛太平老街必打卡。" },
     { id: "f37", name: "刘记特色里脊肉", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "芙蓉区育英步行街434号", price: "约 10 元/4串", sig: "25年老店炸里脊肉串、香酥鸡柳", tip: "和育英街笨罗卜同一片区，嫩滑香辣很过瘾，顺路连吃。" },
     { id: "f38", name: "邵福记梅菜扣肉饼", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "黄兴路步行街地铁1号口左侧", price: "扣肉饼 10 元 / 牛肉饼 13 元 / 红糖芝麻饼 8 元", sig: "现烤梅菜扣肉饼咸甜酥脆，亦有大香肠与伴手礼装", tip: "出炉趁热咬一口嘎嘣脆，逛步行街垫肚神器。" },
-    { id: "f39", name: "武爹臭豆腐", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "坡子街30多年老摊", price: "约 10–15 元", sig: "外酥里嫩灌满蒜蓉汤汁，配酸萝卜", tip: "老街经典款，现炸爆汁小心烫嘴。" },
+    { id: "f39", name: "武爹臭豆腐（长沙臭豆腐）", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "坡子街30多年老摊", price: "约 10–15 元", sig: "外皮炸得焦脆，吸饱鲜辣汤汁，配蒜蓉酸萝卜/榨菜", tip: "长沙夜宵必吃！闻着上头吃着惊艳，老街经典现炸爆汁小心烫嘴（夜宵锐评：顶级）。" },
     { id: "f40", name: "黑色经典臭豆腐", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "五一广场 / 坡子街等全城连锁", price: "约 10–15 元", sig: "现炸臭豆腐配萝卜干，可搭糖油粑粑", tip: "出品稳定但连锁极多，味道与外地差异不大，切勿为它排长队。" },
     { id: "f41", name: "向群锅饺 & 王嗲刮凉粉", cat: "街头小吃", area: "南门口/东瓜山", addr: "南门口片区", price: "人均 10–20 元", sig: "金黄脆底锅饺、酸辣爽滑刮凉粉", tip: "本地无广合集推荐的南门口老牌组合，顺路一次扫完。" },
     { id: "f42", name: "胡记炸炸炸（太平街店）", cat: "街头小吃", area: "五一/黄兴/太平街", addr: "太平街", price: "人均 20–35 元", sig: "老长沙经典炸串刷酱", tip: "适合下午嘴馋或夜宵解馋。" },
-    { id: "f43", name: "湘潭葱油粑粑", cat: "街头小吃", area: "城北/开福/潮宗街/四方坪", addr: "培元桥 · 荷花池菜市场巷口", price: "几元一个", sig: "现炸外碎脆内绵软葱油粑粑、糖饺子", tip: "离古开福寺住宿片区仅 2 站，顺路吃地道市井早餐。" },
+    { id: "f43", name: "湘潭葱油粑粑 / 街边葱油粑粑", cat: "街头小吃", area: "城北/开福/潮宗街/四方坪", addr: "培元桥 · 荷花池菜市场巷口及街边老摊", price: "几元一个", sig: "面糊混葱花现炸，外圈酥脆中间松软、咸香十足，另有糖饺子", tip: "地道老长沙街边味，路过小摊顺手买一个；荷花池离古开福寺仅 2 站（夜宵锐评：人上人）。" },
     { id: "f44", name: "陈记捆鸡 & 紫苏桃子姜", cat: "街头小吃", area: "其他/多店", addr: "南门口 / 各大老街小吃摊", price: "约 10–20 元", sig: "韧香咸鲜捆鸡、酸甜脆爽紫苏桃子姜", tip: "陈记捆鸡获评论区高赞；紫苏桃子姜是吃完香辣湘菜绝佳的清爽解腻神器。" },
     { id: "f45", name: "逛街解馋小店备选", cat: "街头小吃", area: "其他/多店", addr: "市区老街与夜市", price: "人均 10–25 元", sig: "哆哆煲仔饭、小二面店、湘识小吃、鸡柳先生、老香港家红豆包、空心粉、潮汕肠粉", tip: "随逛随遇，不用刻意跨城打卡。" },
 
@@ -924,19 +929,23 @@
     { id: "f46", name: "茶颜悦色", cat: "茶饮甜品", area: "其他/多店", addr: "五一商圈及全城密集分布", price: "约 14–18 元/杯", sig: "幽兰拿铁（奶油顶+碧根果碎）、声声乌龙、天天在向阳（清爽橙调）", tip: "热门店需先核销券再开做；小彩蛋：生日当月可免费领 1 杯。" },
     { id: "f47", name: "古德墨柠", cat: "茶饮甜品", area: "五一/黄兴/太平街", addr: "天心区黄兴南路130号001栋", price: "约 16–22 元/杯", sig: "青柠奶盖、爱老虎油（奶油顶+小饼干）、凉风、争渡争渡", tip: "茶颜旗下柠檬茶线，清爽解腻！本身糖度偏低，别盲点微糖。" },
     { id: "f48", name: "杨嗲甜酒", cat: "茶饮甜品", area: "五一/黄兴/太平街", addr: "天心区师敬湾巷21号", price: "约 10–20 元", sig: "百年老字号米酒、冰镇酒酿梅子冻", tip: "米香浓郁清甜微醺，口碑极好，也可打包带走。" },
-    { id: "f49", name: "承源百年古酒馆", cat: "茶饮甜品", area: "五一/黄兴/太平街", addr: "老街商圈", price: "约 15–25 元", sig: "老长沙特色甜酒/米酒饮品", tip: "逛老街解辣顺手买一杯。" },
+    { id: "f49", name: "长沙米酒（承源百年古酒馆）", cat: "茶饮甜品", area: "五一/黄兴/太平街", addr: "老街商圈 / IFS 周边", price: "约 15–25 元", sig: "清甜柔和米香、低度数老长沙米酒", tip: "重口夜宵绝佳搭档，解辣解腻，撸串吃卤味来一杯刚刚好（夜宵锐评：NPC）。" },
     { id: "f50", name: "胡记糖水（林科大）", cat: "茶饮甜品", area: "南门口/东瓜山", addr: "林科大附近", price: "约 3–9 元", sig: "绿豆沙(约3元)、麻薯芋泥(约9元)", tip: "性价比离谱的平价料足糖水，顺路去林科大/南门口南边必试。" },
 
     // 夜市夜宵
     { id: "f51", name: "四方坪夜市", cat: "夜市夜宵", area: "城北/开福/潮宗街/四方坪", addr: "3号线四方坪站附近（17:00–04:00）", price: "丰俭由人", sig: "烤猪蹄、铁板鱿鱼、各式现做烟火小吃", tip: "离古开福寺住宿片区打车仅约 10–15 分钟，与扬帆夜市风格相近，二选一即可。" },
     { id: "f52", name: "东瓜山夜市", cat: "夜市夜宵", area: "南门口/东瓜山", addr: "3号线灵官渡站附近（17:00–03:00）", price: "丰俭由人", sig: "东瓜山纯肉烤肠刷秘制辣酱、丹丹热卤、文哥牛肉串", tip: "长沙最有烟火气的老牌夜宵圣地，营业到凌晨 3 点。" },
     { id: "f53", name: "盟重烧烤（东瓜山店）", cat: "夜市夜宵", area: "南门口/东瓜山", addr: "东瓜山片区", price: "人均 60–90 元", sig: "湘式重炭火烧烤（牛油、烈火牛肉等）", tip: "本地无广合集力荐，跨年夜宵极嗨，建议提前取号。" },
+    { id: "f64", name: "东瓜山肉肠", cat: "夜市夜宵", area: "南门口/东瓜山", addr: "东瓜山夜市（3号线灵官渡站附近）", price: "人均 15–30 元", sig: "现炸油润爆汁纯肉肠、炸里脊肉、炸鸡翅", tip: "老长沙夜宵本命炸物！逛东瓜山夜市每次必冲（夜宵锐评：顶级）。" },
+    { id: "f65", name: "丹丹热卤", cat: "夜市夜宵", area: "南门口/东瓜山", addr: "东瓜山夜市片区", price: "人均 40–65 元", sig: "老卤浸润热卤（卤猪脚、卤鸭、卤菜等），可搭烧烤与口味虾", tip: "东瓜山老牌热卤老店，香气十足，晚间小聚夜宵氛围感拉满（夜宵锐评：夯）。" },
+    { id: "f66", name: "牛犇四牛烧烤店", cat: "夜市夜宵", area: "其他/多店", addr: "长沙市区门店（出行前导航确认）", price: "人均 60–90 元", sig: "炭火烧烤牛肉筋、油边，搭配花甲、口味虾、唆螺", tip: "本地人私藏炭火烧烤，撸串喝酒聚餐选它不出错（夜宵锐评：夯）。" },
+    { id: "f67", name: "宝贝蒸饺", cat: "夜市夜宵", area: "其他/多店", addr: "长沙市区门店（出行前导航确认）", price: "人均 25–45 元", sig: "手工现包香菇猪肉蒸饺（皮薄馅满，蘸剁椒/辣椒）、蒜蓉生蚝、凉拌菜", tip: "深夜不想吃重口/想吃清淡就冲这家，热乎乎一笼下肚超熨帖（夜宵锐评：顶级）。" },
     { id: "f54", name: "扬帆夜市", cat: "夜市夜宵", area: "其他/多店", addr: "2/5号线万家丽广场步行12分（17:30–24:00）", price: "丰俭由人", sig: "小刘生煎、各式网红夜市小吃", tip: "可搭配万家丽 28F 看落日后顺逛，与四方坪夜市二选一即可。" },
-    { id: "f55", name: "麓山南路美食街", cat: "夜市夜宵", area: "河西/大学城", addr: "4号线湖南大学站（10:00–04:30）", price: "人均 20–40 元", sig: "大学生平价碳水小吃街", tip: "Day 1 下岳麓山南门即达，边逛边吃毫无压力。" },
+    { id: "f55", name: "麓山南路美食街", cat: "夜市夜宵", area: "河西/大学城", addr: "4号线湖南大学站（10:00–04:30）", price: "人均 20–40 元", sig: "大学生平价碳水小吃街", tip: "Day 2 下岳麓山南门即达，边逛边吃毫无压力。" },
 
     // 伴手礼
     { id: "f56", name: "甜老虎辣椒酱", cat: "伴手礼", area: "五一/黄兴/太平街", addr: "天心区五一大道米鲜剁椒米线隔壁", price: "200g罐装约23.8–28.8元（常见买5送1）", sig: "茶油萝卜、蒜蓉、贡菜、黑松露拌饭辣酱及礼盒装", tip: "⚠️ 200g 玻璃罐装通常不可随身登机，务必包好放托运行李、买袋装，或直接门店邮寄。" },
-    { id: "f57", name: "白沙虎辣酱鸭", cat: "伴手礼", area: "五一/黄兴/太平街", addr: "天心区五一大道米鲜剁椒米线隔壁（与甜老虎同址）", price: "真空装（常见满2送1）", sig: "炭烤鲜卤辣酱鸭，肉质紧实有嚼劲", tip: "和甜老虎紧挨着，Day 4 一次把伴手礼扫齐最省时间。" },
+    { id: "f57", name: "白沙虎辣酱鸭", cat: "伴手礼", area: "五一/黄兴/太平街", addr: "天心区五一大道米鲜剁椒米线隔壁（与甜老虎同址）", price: "真空装（常见满2送1）", sig: "炭烤鲜卤辣酱鸭，肉质紧实有嚼劲", tip: "和甜老虎紧挨着，Day 5 一次把伴手礼扫齐最省时间。" },
     { id: "f58", name: "金鼎记酱板鸭", cat: "伴手礼", area: "其他/多店", addr: "市区门店 / 线上邮寄", price: "约 40–60 元/只", sig: "酱香浓郁有嚼劲", tip: "多位游客评为口碑佳选，可直接邮寄省行李空间。" },
     { id: "f59", name: "谢娭毑酱板鸭博物馆", cat: "伴手礼", area: "五一/黄兴/太平街", addr: "五一商圈", price: "丰俭由人", sig: "始创于 1988 年老牌酱板鸭", tip: "逛老街顺路试吃购买。" },
     { id: "f60", name: "仙都辣酱鸭（五一广场店）", cat: "伴手礼", area: "五一/黄兴/太平街", addr: "五一广场", price: "丰俭由人", sig: "本地无广合集推荐香辣酱鸭", tip: "紧邻商圈地铁站，方便现买现吃或带走。" },
@@ -955,7 +964,7 @@
     { name: "湖南省地质博物馆", cats: ["book", "indoor"], ticket: "免费", hours: "09:00–17:00（16:30停入，周一闭馆）", metro: "地铁/打车前往", book: "提前 3 天 00:00 预约", route: "1F生命演化厅（恐龙化石）→ 地球奥秘厅 → 2F矿物宝石厅 → 文创盖章", photo: "穿浅色衣服在荧光矿物暗室拍矿石如银河", tip: "冷门宝藏，雨天人少体验好。" },
     { name: "李自健美术馆", cats: ["book", "indoor"], ticket: "免费", hours: "09:30–17:30（17:00停入，周一闭馆）", metro: "3号线洋湖湿地站（湖大打车约20分）", book: "提前 1 天预约，通常可约当日票", route: "展厅慢逛 → 外景湖面漫步 → 步行4-7分钟去谢子龙", photo: "临湖极简建筑倒影", tip: "从湖大打车比坐地铁省一半时间。" },
     { name: "谢子龙影像艺术馆", cats: ["book", "indoor"], ticket: "1F与外景免费 / 特展另购", hours: "10:00–18:00（周一闭馆）", metro: "3号线洋湖湿地站", book: "外景免预约；看展提前线上/现场购票", route: "灰白混凝土外立面打卡 → 1F展区 → 湖畔散步", photo: "极简清水混凝土几何光影大片", tip: "外景建筑非常出片，和李自健美术馆步行仅 4–7 分钟。" },
-    { name: "古开福寺", cats: ["book"], ticket: "约 10 元（学生半价）", hours: "06:30–17:30（部分至18:00）", metro: "1号线开福寺站（紧邻后3晚住宿片区）", book: "提前 1 天公众号预约或现场购票", route: "山门 → 先点香再礼拜 → 红墙长廊 → 后院放生池 → 斋堂素面", photo: "朱红院墙与古朴檐角", tip: "拜早不拜晚，Day 4 上午步行慢逛最合适。" },
+    { name: "古开福寺", cats: ["book"], ticket: "约 10 元（学生半价）", hours: "06:30–17:30（部分至18:00）", metro: "1号线开福寺站（紧邻后3晚住宿片区）", book: "提前 1 天公众号预约或现场购票", route: "山门 → 先点香再礼拜 → 红墙长廊 → 后院放生池 → 斋堂素面", photo: "朱红院墙与古朴檐角", tip: "拜早不拜晚，Day 5 上午步行慢逛最合适。" },
     { name: "长沙市博物馆", cats: ["book", "indoor"], ticket: "免费", hours: "09:00–17:00（周一闭馆）", metro: "1号线北辰三角洲站", book: "提前 1 天 0 点预约", route: "紧邻长沙音乐厅与滨江文化园，可顺逛", photo: "滨江建筑外景", tip: "如去北辰荟跨年或遇雨天可顺路看展。" },
 
     // 无需预约·白天/街区 & 夜晚
@@ -964,9 +973,9 @@
     { name: "潮宗街 & 苏家巷", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "1号线培元桥站", book: "无需预约", route: "百年青砖麻石老街 → 复古咖啡/买手店 → 顺逛旁边安静的苏家巷", photo: "“潮宗街/0731/發財在長沙”字墙、黑白瓷砖楼梯墙、城市距离墙", tip: "比五一主街清静有味道，适合慢拍。" },
     { name: "丰盈西里 & 轩辕殿巷", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "1号线五一广场/黄兴广场步行", book: "无需预约", route: "市中心闹中取静文创小巷 → 古着潮玩门头店", photo: "“我在长沙”手绘墙、张艺兴同款地标墙", tip: "适合穿暖色或复古穿搭扫街。" },
     { name: "太平老街 & 坡子街 & 东茅街", cats: ["free", "night"], ticket: "免费", hours: "全天开放", metro: "1/2号线五一广场 / 黄兴广场", book: "无需预约", route: "太平老街石板路 + 贾谊故居 → 坡子街小吃 → 东茅街老茶馆/手串文创", photo: "红灯笼老街牌坊夜景", tip: "人流密集，小偷与随手买小零食看清价格。" },
-    { name: "东风路文创园", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "开福寺与湖南博物院之间", book: "无需预约", route: "废弃铁轨 → 旧物杂货店 → 工业风咖啡馆", photo: "复古铁路与红砖工业风", tip: "紧邻 Day 4 早上开福寺动线，顺路拐进去拍 30 分钟。" },
+    { name: "东风路文创园", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "开福寺与湖南博物院之间", book: "无需预约", route: "废弃铁轨 → 旧物杂货店 → 工业风咖啡馆", photo: "复古铁路与红砖工业风", tip: "紧邻 Day 5 早上开福寺动线，顺路拐进去拍 30 分钟。" },
     { name: "湖南大学 & 麓山南路", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "4号线湖南大学站", book: "无需预约", route: "东方红广场 → 红砖教学楼 → 网红爱心树 → 麓山南路小吃街", photo: "校园复古红砖墙与爱心树", tip: "开放式校园，逛吃氛围年轻轻松。" },
-    { name: "后湖国际艺术园", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "紧邻湖南大学 / 4号线阜埠河", book: "无需预约", route: "韩系设计小店 → 沿湖咖啡馆看日落", photo: "湖畔落日与设计感小店门头", tip: "Day 1 下午有精力就顺路坐坐喝杯热饮。" },
+    { name: "后湖国际艺术园", cats: ["free"], ticket: "免费", hours: "全天开放", metro: "紧邻湖南大学 / 4号线阜埠河", book: "无需预约", route: "韩系设计小店 → 沿湖咖啡馆看日落", photo: "湖畔落日与设计感小店门头", tip: "Day 2 下午有精力就顺路坐坐喝杯热饮。" },
     { name: "超级文和友（海信广场）", cats: ["free", "night", "indoor"], ticket: "免费", hours: "11:00–03:00", metro: "1/2号线湘江中路/黄兴广场", book: "无需预约（可直接从海信广场进）", route: "楼层复刻 80 年代长沙老社区场景", photo: "室内赛博复古霓虹大场景", tip: "只拍照不建议在里面吃饭（贵且味道普通）；元旦避雨好去处。" },
     { name: "万家丽广场 28F 停机坪", cats: ["free", "night"], ticket: "免费", hours: "09:30–22:00（广场全天）", metro: "2/5号线万家丽广场站", book: "无需预约", route: "电梯直上顶楼停机坪 → 傍晚看落日或夜景 → 下楼可顺逛扬帆夜市", photo: "楼顶高空落日与车流城市天际线", tip: "楼顶风大，务必戴好帽子围巾。" },
     { name: "烈士公园 & 建湘路/共悦城市公园", cats: ["free"], ticket: "免费", hours: "烈士公园 06:30–22:00", metro: "6号线烈士公园南 / 3号线烈士公园东", book: "无需预约", route: "烈士公园紧邻省博门口；建湘路主打马卡龙色系小店，共悦有主题萌宠店", photo: "公园湖景散步、马卡龙甜品店门头", tip: "适合作为天气好时的轻松调剂。" },
@@ -1176,7 +1185,7 @@
     arrivalMode: "taxi",
     yueluMode: "cable",
     rainMode: "wenheyou",
-    selectedNye: "n1",
+    selectedNyes: ["n1"],
     metroLine: "all",
     metroStation: "",
     destId: "airport",
@@ -1195,7 +1204,11 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      if (!Array.isArray(merged.selectedNyes)) {
+        merged.selectedNyes = merged.selectedNye ? [merged.selectedNye] : ["n1"];
+      }
+      return merged;
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -1277,11 +1290,11 @@
         <div class="card">
           <h2 class="card-title">⚡ 快速直达当天</h2>
           <div class="pill-row wrap">
-            <button class="pill red" onclick="window.__goDay('d0')" type="button">Day 0 落地4种交通</button>
-            <button class="pill red" onclick="window.__goDay('d1')" type="button">Day 1 岳麓山+橘子洲</button>
-            <button class="pill red" onclick="window.__goDay('d2')" type="button">Day 2 老城扫街+跨年</button>
-            <button class="pill red" onclick="window.__goDay('d3')" type="button">Day 3 元旦雨天室内</button>
-            <button class="pill red" onclick="window.__goDay('d4')" type="button">Day 4 古刹祈福+返程</button>
+            <button class="pill red" onclick="window.__goDay('d0')" type="button">Day 1 落地4种交通</button>
+            <button class="pill red" onclick="window.__goDay('d1')" type="button">Day 2 岳麓山+橘子洲</button>
+            <button class="pill red" onclick="window.__goDay('d2')" type="button">Day 3 老城扫街+跨年</button>
+            <button class="pill red" onclick="window.__goDay('d3')" type="button">Day 4 元旦雨天室内</button>
+            <button class="pill red" onclick="window.__goDay('d4')" type="button">Day 5 古刹祈福+返程</button>
           </div>
         </div>`;
       return;
@@ -1321,17 +1334,29 @@
             ? "从<strong>海信广场</strong>进<strong>超级文和友</strong>拍 80 年代复古大片（<strong>只拍照别在里面吃饭</strong>） → 顺逛零食王国或 IFS 国金中心喝杯茶颜悦色，全程暖和室内。"
             : "前往<strong>湖南省美术馆</strong>（3F 旋转楼梯仰拍极简风，16:30 停入），或<strong>湖南省地质博物馆</strong>（荧光矿物暗室，穿浅色衣服拍照），也可打车去河西<strong>李自健美术馆</strong>（免费看展）。"}</div>`;
       } else if (it.extra === "nye_linked") {
-        const nye = NYE_LIST.find(n => n.id === state.selectedNye) || NYE_LIST[0];
-        extraHtml = `
-          <div class="tp-detail" style="background:#FFF8EE; border:1px solid #E7C98F;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-              <strong>当前主方案：${esc(nye.name)}</strong>
-              <span class="badge gold">${esc(nye.near)}</span>
-            </div>
-            <div>⏰ ${esc(nye.time)} ｜ 📍 ${esc(nye.addr)}</div>
-            <div style="margin-top:4px;">${esc(nye.desc)}</div>
-            <div style="margin-top:8px;"><button type="button" class="act-btn primary" id="jumpNyeBtn">去「🎆 跨年」栏目切换方案</button></div>
-          </div>`;
+        const selectedList = NYE_LIST.filter(n => state.selectedNyes.includes(n.id));
+        if (!selectedList.length) {
+          extraHtml = `
+            <div class="tp-detail" style="background:#FFF8EE; border:1px solid #E7C98F;">
+              <div>尚未选择跨年方案（支持多选组合，如上半场相声/脱口秀 + 下半场音乐厅/夜宵）。</div>
+              <div style="margin-top:8px;"><button type="button" class="act-btn primary" id="jumpNyeBtn">去「🎆 跨年」栏目选择方案</button></div>
+            </div>`;
+        } else {
+          extraHtml = `
+            <div class="tp-detail" style="background:#FFF8EE; border:1px solid #E7C98F;">
+              <div style="font-size:12px; color:#8A6112; font-weight:700; margin-bottom:6px;">已选跨年方案（共 ${selectedList.length} 个）：</div>
+              ${selectedList.map((nye, idx) => `
+                <div style="${idx > 0 ? "margin-top:10px; padding-top:10px; border-top:1px dashed #E7C98F;" : ""}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px;">
+                    <strong>${selectedList.length > 1 ? `方案 ${idx + 1}：` : ""}${esc(nye.name)}</strong>
+                    <span class="badge gold">${esc(nye.near)}</span>
+                  </div>
+                  <div>⏰ ${esc(nye.time)} ｜ 📍 ${esc(nye.addr)}</div>
+                  <div style="margin-top:3px;">${esc(nye.desc)}</div>
+                </div>`).join("")}
+              <div style="margin-top:10px;"><button type="button" class="act-btn primary" id="jumpNyeBtn">去「🎆 跨年」栏目增减方案</button></div>
+            </div>`;
+        }
       }
 
       return `
@@ -1689,16 +1714,24 @@
   const NYE_CAT_LABELS = { elegant: "优雅氛围", music: "室内嗨唱", laugh: "笑声轻松", firework: "烟火狂欢", free: "免费夜景" };
   function renderNye() {
     document.querySelectorAll("#nyeFilterRow .pill").forEach(p => p.classList.toggle("active", p.dataset.nf === state.nyeFilter));
-    const cur = NYE_LIST.find(n => n.id === state.selectedNye) || NYE_LIST[0];
+    const selectedList = NYE_LIST.filter(n => state.selectedNyes.includes(n.id));
     document.getElementById("selectedNyeBanner").innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <div><strong>✅ 当前跨年主方案：</strong>${esc(cur.name)} <span class="muted">（已自动同步至 Day 2 行程）</span></div>
-        <button type="button" class="act-btn primary" onclick="window.__goDay('d2'); document.querySelector('[data-tab=itinerary]').click();">查看 Day 2 联动</button>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px;">
+          <strong>✅ 已选跨年方案（${selectedList.length} 个 · 支持多选）：</strong>
+          <span class="muted">自动同步至 Day 3 行程</span>
+          ${selectedList.length
+            ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                ${selectedList.map((n, i) => `<span class="badge red">${i + 1}. ${esc(n.name)}</span>`).join("")}
+               </div>`
+            : `<div class="muted" style="margin-top:4px;">当前未选择，可在下方点击勾选 1 个或多个心仪方案自由组合。</div>`}
+        </div>
+        <button type="button" class="act-btn primary" onclick="window.__goDay('d2'); document.querySelector('[data-tab=itinerary]').click();">查看 Day 3 联动</button>
       </div>`;
 
     const list = NYE_LIST.filter(n => state.nyeFilter === "all" || n.cat === state.nyeFilter);
     document.getElementById("nyeGrid").innerHTML = list.map(n => {
-      const sel = n.id === state.selectedNye;
+      const sel = state.selectedNyes.includes(n.id);
       return `
         <article class="item-card ${sel ? "selected-nye" : ""}">
           <div class="item-head">
@@ -1713,12 +1746,15 @@
           <div class="item-text">${esc(n.desc)}</div>
           <div class="item-tip">${esc(n.tip)}</div>
           <div class="item-actions">
-            <button type="button" class="act-btn primary ${sel ? "on" : ""}" data-nye="${n.id}">${sel ? "✓ 已设为我的跨年主方案" : "设为我的跨年主方案"}</button>
+            <button type="button" class="act-btn primary ${sel ? "on" : ""}" data-nye="${n.id}">${sel ? "✓ 已选为跨年方案（点击取消）" : "+ 加入我的跨年方案"}</button>
           </div>
         </article>`;
     }).join("");
     document.querySelectorAll("[data-nye]").forEach(b => b.addEventListener("click", () => {
-      state.selectedNye = b.dataset.nye;
+      const id = b.dataset.nye;
+      const idx = state.selectedNyes.indexOf(id);
+      if (idx >= 0) state.selectedNyes.splice(idx, 1);
+      else state.selectedNyes.push(id);
       saveState(); renderNye(); renderItinerary();
     }));
   }
@@ -1756,7 +1792,7 @@
         </div>
       </div>`).join("");
 
-    document.querySelectorAll("#panel-checklist [data-chk]").forEach(el => el.addEventListener("click", () => {
+    document.querySelectorAll("#panel-checklist [data-chk], #panel-packing [data-chk]").forEach(el => el.addEventListener("click", () => {
       const id = el.dataset.chk;
       state.checks[id] = !state.checks[id];
       saveState(); renderChecklist(); renderItinerary();
